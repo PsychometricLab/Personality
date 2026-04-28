@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Prototypical Personality Scale</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3E%3Cpath d='M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2'/%3E%3Crect x='9' y='3' width='6' height='4' rx='1'/%3E%3C/svg%3E">
+
+<!-- Social Media Preview Meta Tags -->
+<meta name="description" content="Not your ordinary personality test.">
+
+<!-- Open Graph (Facebook, Messenger, Reddit, LinkedIn, Discord, etc.) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prototypical Personality Scale — Personality Assessment">
+<meta property="og:description" content="Not your ordinary personality test.">
+<!-- IMPORTANT: Replace YOUR-USERNAME and YOUR-REPO below with your actual GitHub Pages URL -->
+<meta property="og:url" content="https://PsychometricLab.github.io/PPS/">
+<meta property="og:image" content="https://PsychometricLab.github.io/PPS/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prototypical Personality Scale — Personality Assessment">
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prototypical Personality Scale — Personality Assessment">
+<meta name="twitter:description" content="Not your ordinary personality test.">
+<meta name="twitter:image" content="https://PsychometricLab.github.io/PPS/og-preview.png">
+<script>
+(function(){var v='v='+Math.floor(Date.now()/60000);if(location.search.indexOf(v)===-1){location.replace(location.pathname+'?'+v)}})();
+</script>
+<script>
+document.addEventListener('gesturestart',function(e){e.preventDefault()});
+document.addEventListener('gesturechange',function(e){e.preventDefault()});
+document.addEventListener('gestureend',function(e){e.preventDefault()});
+document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault()},{passive:false});
+var lastTap=0;document.addEventListener('touchend',function(e){var now=Date.now();if(now-lastTap<300){e.preventDefault()}lastTap=now},false);
+document.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--primary:#6456D4;--primary-dark:#5046C0;--primary-light:rgba(100,86,212,.2);--accent:#C9456A;--bg:#0C1220;--bg-card:#131929;--bg-card2:#17203A;--text:#E8E4F4;--text-muted:rgba(180,175,210,.75);--text-light:rgba(150,145,190,.55);--border:rgba(255,255,255,.1);--border-light:rgba(255,255,255,.06);--error:#F87171;--error-bg:rgba(248,113,113,.12);--sel-border:#A07830;--sel-text:#E8B860;--heading:'Fraunces',Georgia,serif;--body:'Source Sans 3',-apple-system,sans-serif;--radius:12px;--radius-lg:20px;--shadow-sm:0 1px 2px rgba(0,0,0,.3);--shadow:0 4px 24px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.06)}
+html{font-size:16px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--body);color:var(--text);background:var(--bg);min-height:100vh;min-height:100svh;line-height:1.6;overflow:hidden;touch-action:manipulation}
+body.on-results{overflow:auto;touch-action:manipulation}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.5rem;background:#0C1220;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(91,77,199,.18) 0%,transparent 65%),radial-gradient(ellipse 60% 50% at 85% 100%,rgba(91,77,199,.1) 0%,transparent 60%);pointer-events:none}
+.hero::after{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,.018) 39px,rgba(255,255,255,.018) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(255,255,255,.018) 39px,rgba(255,255,255,.018) 40px);pointer-events:none}
+.hero-rule{width:40px;height:2px;background:linear-gradient(90deg,transparent,rgba(165,148,255,.6),transparent);margin:0 auto 1.75rem;border-radius:2px}
+.hero-eyebrow{font-family:var(--body);font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(165,148,255,.75);margin-bottom:1.4rem}
+.hero-badge{display:none}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.hero h1{font-family:var(--heading);font-size:min(5vw,2.2rem);font-weight:700;line-height:1.1;color:#F0EDF8;margin-bottom:1.25rem;white-space:nowrap;letter-spacing:-.02em}
+.hero-divider{width:56px;height:1px;background:linear-gradient(90deg,transparent,rgba(165,148,255,.5),transparent);margin:0 auto 1.5rem;border-radius:1px}
+.hero-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:1.4rem 2rem 1.5rem;max-width:460px;width:100%;backdrop-filter:blur(10px);box-shadow:0 4px 32px rgba(0,0,0,.25),0 0 0 1px rgba(255,255,255,.04),0 0 60px rgba(100,86,212,.07);margin-bottom:.25rem}
+.hero-sub{font-family:'DM Sans',sans-serif;font-size:1rem;color:rgba(210,205,235,.95);max-width:420px;line-height:1.7;font-weight:400;margin-bottom:.5rem}
+.hero-sub:last-child{margin-bottom:0}
+.hero-meta{display:flex;align-items:center;gap:0;margin:2.25rem 0 2.75rem;font-size:.82rem;color:rgba(185,180,215,.88);border:1px solid rgba(255,255,255,.08);border-radius:100px;padding:.5rem .25rem;background:rgba(255,255,255,.03);backdrop-filter:blur(4px)}
+.hero-meta-item{display:flex;align-items:center;gap:6px;padding:.1rem 1.1rem}
+.hero-meta-item+.hero-meta-item{border-left:1px solid rgba(255,255,255,.08)}
+.hero-meta-item svg{width:14px;height:14px;color:rgba(165,148,255,.7);flex-shrink:0}
+.btn-hero{font-family:var(--body);font-size:.95rem;font-weight:600;letter-spacing:.04em;padding:.95rem 2.8rem;border-radius:100px;border:none;cursor:pointer;color:#fff;background:linear-gradient(135deg,#6456D4 0%,#5046C0 100%);box-shadow:0 0 0 1px rgba(100,86,212,.4),0 4px 20px rgba(91,77,199,.45),0 1px 3px rgba(0,0,0,.4);transition:all .2s ease;position:relative;overflow:hidden}
+.btn-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.1) 0%,transparent 60%);border-radius:inherit}
+.btn-hero:hover{background:linear-gradient(135deg,#7063DC 0%,#5B50CC 100%);box-shadow:0 0 0 1px rgba(112,99,220,.5),0 6px 28px rgba(91,77,199,.55),0 1px 3px rgba(0,0,0,.4);transform:translateY(-1px)}
+.btn-hero:active{transform:translateY(0)}
+.explainer{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.5rem;background:var(--bg);position:relative}
+.explainer::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(100,86,212,.12) 0%,transparent 60%);pointer-events:none}
+.explainer-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2.5rem 2rem;max-width:540px;width:100%;box-shadow:var(--shadow);animation:fadeIn .5s ease;position:relative;z-index:1}
+.btn-explainer-back{display:block;margin:1.25rem auto 0;background:transparent;border:none;color:var(--text-light);font-family:var(--body);font-size:.85rem;cursor:pointer;padding:.4rem .8rem;opacity:.7;transition:opacity .15s ease;position:relative;z-index:1}
+.btn-explainer-back:hover{opacity:1;color:var(--primary)}
+.explainer h2{font-family:var(--heading);font-size:1.6rem;font-weight:700;margin-bottom:.5rem;color:var(--text)}
+.explainer-sub{font-family:'DM Sans',sans-serif;font-size:1rem;color:rgba(200,196,230,.92);font-weight:400;line-height:1.65;margin-bottom:2rem}
+.explainer-label{font-family:var(--heading);font-size:1rem;font-weight:600;color:var(--text-muted);margin-bottom:1.25rem;font-style:italic}
+.explainer-demo{margin-bottom:2rem}
+.tri-container{position:relative;padding:0 .5rem}
+.tri-numbers{display:flex;justify-content:space-between;margin-bottom:.6rem;position:relative;z-index:2}
+.tri-num{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.9rem;color:var(--text-muted);background:rgba(255,255,255,.06);border:2px solid var(--border);opacity:0;animation:numIn .35s ease forwards}
+.tri-num:nth-child(1){animation-delay:.3s}.tri-num:nth-child(2){animation-delay:.45s}.tri-num:nth-child(3){animation-delay:.6s}.tri-num:nth-child(4){animation-delay:.75s}.tri-num:nth-child(5){animation-delay:.9s}
+@keyframes numIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.tri-shape{position:relative;height:28px;margin:0 18px;overflow:hidden;opacity:0;animation:triGrow .8s ease 1.15s forwards}
+@keyframes triGrow{from{opacity:0;clip-path:polygon(0% 100%,0% 100%,0% 100%)}to{opacity:1;clip-path:polygon(0% 100%,100% 100%,100% 0%)}}
+.tri-shape-inner{width:100%;height:100%;background:linear-gradient(90deg,rgba(100,86,212,.25),rgba(100,86,212,.7));border-radius:0 4px 4px 0;clip-path:polygon(0% 100%,100% 100%,100% 0%)}
+.tri-labels{display:flex;margin-top:.6rem}
+.tri-label-l,.tri-label-m,.tri-label-r{font-size:.75rem;font-weight:500;color:var(--text-light);opacity:0;animation:numIn .35s ease 1.35s forwards;flex:1}
+.tri-label-l{text-align:left}
+.tri-label-m{text-align:center}
+.tri-label-r{text-align:right;color:var(--primary);font-weight:600}
+.explainer-note{font-size:.88rem;color:var(--text-muted);line-height:1.6;margin-bottom:2rem;opacity:0;animation:numIn .4s ease 1.55s forwards}
+.explainer-note strong{color:var(--text);font-weight:600}
+.survey-shell{max-width:700px;margin:0 auto;padding:0 1.5rem 0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--bg)}
+.progress-container{padding:1.25rem 0 .75rem;flex-shrink:0;border-bottom:1px solid var(--border-light)}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
+.progress-title{font-family:var(--heading);font-size:1.1rem;font-weight:700;color:var(--text);letter-spacing:-.02em;text-transform:none}
+.progress-pct{font-size:.78rem;font-weight:600;color:rgba(165,148,255,.8);letter-spacing:.04em}
+.progress-track{height:4px;background:rgba(255,255,255,.08);border-radius:100px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#6456D4,#9B6EDB);border-radius:100px;transition:width .6s cubic-bezier(.25,.46,.45,.94)}
+.extent-header{font-family:var(--body);font-size:1.6rem;font-weight:600;text-align:center;color:var(--text);margin:0 0 .15rem;flex-shrink:0}
+.extent-header.hidden{display:none}
+.extent-header.first-load{opacity:0;animation:fadeIn .4s ease .5s forwards}
+.slide-area{flex:1;display:flex;flex-direction:column;justify-content:center;margin-top:15%}
+.content-anchor{position:relative}
+.text-section{position:absolute;bottom:100%;left:0;right:0;padding-bottom:.5rem}
+.scale-section{}
+.question-slide{overflow:hidden}
+.question-slide.first-load{opacity:0;animation:fadeIn .4s ease 1s forwards}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideInRight{from{transform:translateX(80px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes slideInLeft{from{transform:translateX(-80px);opacity:0}to{transform:translateX(0);opacity:1}}
+.slide-fwd{animation:slideInRight .25s ease}
+.slide-bwd{animation:slideInLeft .25s ease}
+.item-question{font-family:var(--body);font-size:1.1rem;font-weight:500;line-height:1.5;color:var(--text);text-align:center;margin-bottom:.75rem;text-wrap:balance}
+.item-question-special{font-family:var(--body);font-size:.95rem;font-weight:400;line-height:1.5;color:var(--text-muted);text-align:center;margin-bottom:.35rem;font-style:italic;text-wrap:balance}
+.item-question-special-main{font-family:var(--body);font-size:1.1rem;font-weight:500;line-height:1.5;color:var(--text);text-align:center;margin-bottom:.75rem;text-wrap:balance}
+.scale-wrap{display:flex;flex-direction:column;gap:6px;max-width:400px;margin:0 auto;width:100%}
+.scale-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:.7rem 1.25rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card);cursor:pointer;transition:border-color .15s,background .15s;-webkit-tap-highlight-color:transparent;user-select:none;position:relative;overflow:hidden;z-index:0}
+.scale-btn::before{content:'';position:absolute;top:0;left:0;height:100%;width:0;z-index:-1;border-radius:inherit;transition:width .4s cubic-bezier(.25,.46,.45,.94)}
+.scale-btn[data-value="0"]::before{background:rgba(100,86,212,.15)}
+.scale-btn[data-value="1"]::before{background:linear-gradient(90deg,rgba(100,86,212,.1),rgba(100,86,212,.25))}
+.scale-btn[data-value="2"]::before{background:linear-gradient(90deg,rgba(100,86,212,.1),rgba(100,86,212,.35))}
+.scale-btn[data-value="3"]::before{background:linear-gradient(90deg,rgba(100,86,212,.1),rgba(100,86,212,.45))}
+.scale-btn[data-value="4"]::before{background:linear-gradient(90deg,rgba(100,86,212,.1),rgba(100,86,212,.55))}
+@media (hover:hover){.scale-btn:hover{border-color:rgba(165,148,255,.4);background:rgba(255,255,255,.04)}}
+.scale-btn.selected{border-color:rgba(224,184,96,.5);background:var(--bg-card)}
+.scale-btn.selected[data-value="0"]::before{width:2%}
+.scale-btn.selected[data-value="1"]::before{width:25%}
+.scale-btn.selected[data-value="2"]::before{width:50%}
+.scale-btn.selected[data-value="3"]::before{width:75%}
+.scale-btn.selected[data-value="4"]::before{width:100%}
+.scale-num{font-weight:600;font-size:.95rem;color:var(--text);transition:color .15s}
+.scale-lbl{font-size:.95rem;font-weight:400;color:var(--text-muted);line-height:1.3;transition:color .15s}
+.scale-btn.selected .scale-num{color:#E8C870}
+.scale-btn.selected .scale-lbl{color:#C8A850}
+.nav-row{display:flex;justify-content:space-between;align-items:center;padding:1rem 0 1.5rem;flex-shrink:0;gap:1rem;border-top:1px solid var(--border-light)}
+.btn-nav{font-family:var(--body);font-size:.92rem;font-weight:600;padding:.8rem 2rem;border-radius:100px;cursor:pointer;border:none;transition:all .15s ease}
+.btn-next{background:linear-gradient(135deg,#6456D4 0%,#5046C0 100%);color:#fff;box-shadow:0 0 0 1px rgba(100,86,212,.4),0 2px 12px rgba(91,77,199,.4)}
+.btn-next:hover{background:linear-gradient(135deg,#7063DC 0%,#5B50CC 100%);transform:translateY(-1px);box-shadow:0 0 0 1px rgba(112,99,220,.5),0 4px 18px rgba(91,77,199,.5)}.btn-next:active{transform:translateY(0)}
+.btn-back{background:transparent;color:var(--text-muted);border:1px solid var(--border)}
+.btn-back:hover{background:rgba(255,255,255,.05);color:var(--text);border-color:rgba(255,255,255,.2)}
+.error-msg{background:var(--error-bg);color:var(--error);padding:.65rem 1rem;border-radius:var(--radius);font-size:.82rem;font-weight:500;margin-bottom:.5rem;display:none;border:1px solid rgba(248,113,113,.2);text-align:center}
+.error-msg.visible{display:block}
+.results{max-width:640px;margin:0 auto;padding:2.5rem 1.5rem 4rem;animation:fadeIn .5s ease}
+.results h1{font-family:var(--heading);font-size:2rem;font-weight:700;text-align:center;margin-bottom:.5rem;color:var(--text)}
+.results-sub{text-align:center;font-size:1rem;color:var(--text-muted);font-weight:300;margin-bottom:2.5rem;line-height:1.6}
+.dim-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem 1.75rem;margin-bottom:.85rem;box-shadow:var(--shadow-sm)}
+.dim-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem}
+.dim-name{font-family:var(--heading);font-size:1.05rem;font-weight:600}
+.dim-pct{font-size:1.05rem;font-weight:700;color:var(--primary)}
+.dim-desc{font-size:.78rem;color:var(--text-muted);line-height:1.5;margin-bottom:.85rem}
+.dim-bar-track{height:6px;background:rgba(255,255,255,.07);border-radius:100px;overflow:hidden}
+.dim-bar-fill{height:100%;border-radius:100px;transition:width 1.2s cubic-bezier(.25,.46,.45,.94)}
+.dim-bar-fd{background:linear-gradient(90deg,#5B4DC7,#7B6FE0)}
+.dim-bar-im{background:linear-gradient(90deg,#E8567F,#F08BA5)}
+.dim-bar-cr{background:linear-gradient(90deg,#8B5CF6,#A78BFA)}
+.dim-bar-iss{background:linear-gradient(90deg,#D97B2B,#F0A854)}
+.dim-bar-iu{background:linear-gradient(90deg,#0EA5E9,#67D4F8)}
+.dim-bar-as{background:linear-gradient(90deg,#DC2626,#F87171)}
+.submitting-overlay{display:none;position:fixed;inset:0;background:rgba(12,18,32,.92);backdrop-filter:blur(8px);z-index:1000;align-items:center;justify-content:center;flex-direction:column}
+.submitting-overlay.visible{display:flex}
+.spinner{width:40px;height:40px;border:2px solid rgba(255,255,255,.1);border-top-color:rgba(165,148,255,.8);border-radius:50%;animation:spin .75s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner-text{margin-top:1rem;color:var(--text-muted);font-size:.9rem;font-weight:400;letter-spacing:.04em}
+@media(max-width:640px){
+  .hero{padding:1.5rem 1.25rem}
+  .hero h1{white-space:nowrap}.hero-sub{font-size:1rem}
+  .hero-eyebrow{font-size:.68rem;margin-bottom:1.2rem}
+  .hero-rule{margin-bottom:1.2rem}
+  .hero-meta{flex-direction:column;gap:0;border-radius:16px;padding:.25rem 0;margin:1.75rem 0 2.25rem}
+  .hero-meta-item{padding:.5rem 1.25rem;width:100%;justify-content:center}
+  .hero-meta-item+.hero-meta-item{border-left:none;border-top:1px solid rgba(255,255,255,.08)}
+  .btn-hero{padding:.9rem 2.2rem;font-size:.95rem;width:100%;max-width:320px}
+  .survey-shell{padding:0 .75rem 0}
+  .extent-header{font-size:1.4rem}
+  .item-question{font-size:1.05rem}
+  .scale-btn{padding:.6rem 1rem}
+  .scale-num{font-size:.88rem}.scale-lbl{font-size:.88rem}
+  .btn-nav{padding:.7rem 1.5rem;font-size:.85rem}
+  .explainer{padding:1.5rem 1.25rem}
+  .explainer-card{padding:1.75rem 1.25rem}
+  .tri-num{width:30px;height:30px;font-size:.78rem}
+  .results{padding:1.5rem 1rem 3rem}
+  .results h1{font-size:1.6rem}
+  .dim-card{padding:1.1rem .9rem}.dim-name{font-size:.95rem}
+}
+@media(max-width:380px){
+  .hero h1{font-size:1.6rem}
+  .extent-header{font-size:1.2rem}
+  .item-question{font-size:.95rem}
+  .scale-btn{padding:.5rem .75rem}
+  .scale-lbl{font-size:.82rem}
+  .tri-num{width:26px;height:26px;font-size:.72rem}
+}
+
+/* Likert colors */
+.likert .scale-btn::before{display:none}
+.likert .scale-btn.selected[data-value="0"]{border-color:rgba(248,113,113,.5);background:rgba(220,38,38,.12)}
+.likert .scale-btn.selected[data-value="0"] .scale-num,.likert .scale-btn.selected[data-value="0"] .scale-lbl{color:#F87171}
+.likert .scale-btn.selected[data-value="1"]{border-color:rgba(232,92,92,.4);background:rgba(232,92,92,.1)}
+.likert .scale-btn.selected[data-value="1"] .scale-num,.likert .scale-btn.selected[data-value="1"] .scale-lbl{color:#F08080}
+.likert .scale-btn.selected[data-value="2"]{border-color:rgba(240,144,48,.4);background:rgba(240,144,48,.1)}
+.likert .scale-btn.selected[data-value="2"] .scale-num,.likert .scale-btn.selected[data-value="2"] .scale-lbl{color:#F0A858}
+.likert .scale-btn.selected[data-value="3"]{border-color:rgba(107,191,107,.4);background:rgba(107,191,107,.1)}
+.likert .scale-btn.selected[data-value="3"] .scale-num,.likert .scale-btn.selected[data-value="3"] .scale-lbl{color:#6BBF6B}
+.likert .scale-btn.selected[data-value="4"]{border-color:rgba(34,168,34,.4);background:rgba(34,168,34,.12)}
+.likert .scale-btn.selected[data-value="4"] .scale-num,.likert .scale-btn.selected[data-value="4"] .scale-lbl{color:#4ACA4A}
+
+.demo-screen{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem;background:var(--bg);position:relative}
+.demo-screen::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(100,86,212,.1) 0%,transparent 60%);pointer-events:none}
+.demo-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2.5rem 2rem;max-width:500px;width:100%;box-shadow:var(--shadow);animation:fadeIn .5s ease;position:relative;z-index:1}
+.demo-card h2{font-family:var(--heading);font-size:1.6rem;font-weight:700;margin-bottom:.4rem;text-align:center;color:var(--text)}
+.demo-card .demo-sub{font-size:1rem;color:var(--text-muted);font-weight:300;line-height:1.65;margin-bottom:2rem;text-align:center}
+.demo-field{margin-bottom:1.5rem}
+.demo-field label{display:block;font-family:var(--body);font-size:.88rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.45rem}
+.demo-field label .optional{font-weight:400;color:var(--text-light);font-size:.82rem}
+.demo-field input[type="number"],.demo-field select,.demo-field textarea{width:100%;font-family:var(--body);font-size:1rem;padding:.7rem 1rem;border:1px solid var(--border);border-radius:var(--radius);background:rgba(255,255,255,.04);color:var(--text);transition:border-color .15s;outline:none;-webkit-appearance:none;appearance:none}
+.demo-field input[type="number"]::placeholder{color:var(--text-light)}
+.demo-field select option{background:#1A2540;color:var(--text)}
+.demo-checkbox-field{display:flex;align-items:flex-start;gap:.7rem;margin-bottom:.85rem;cursor:pointer}
+.demo-checkbox-field input[type="checkbox"]{margin-top:.15rem;width:20px;height:20px;flex-shrink:0;cursor:pointer;accent-color:var(--primary)}
+.demo-checkbox-field label{font-size:.9rem;color:var(--text-muted);cursor:pointer;line-height:1.4;font-weight:400;flex:1}
+.demo-field input[type="number"]:focus,.demo-field select:focus,.demo-field textarea:focus{border-color:rgba(165,148,255,.5);background:rgba(255,255,255,.06)}
+.demo-field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A09DB5' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem}
+.demo-field textarea{resize:vertical;min-height:80px;line-height:1.5}
+.demo-field input[type="number"]{-moz-appearance:textfield}
+.demo-field input[type="number"]::-webkit-outer-spin-button,.demo-field input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.demo-error{background:var(--error-bg);color:var(--error);padding:.65rem 1rem;border-radius:var(--radius);font-size:.82rem;font-weight:500;margin-bottom:1rem;display:none;border:1px solid rgba(248,113,113,.2);text-align:center}
+.demo-error.visible{display:block}
+.demo-submit{width:100%;font-family:var(--body);font-size:1rem;font-weight:600;letter-spacing:.04em;padding:1rem;border-radius:100px;border:none;cursor:pointer;color:#fff;background:linear-gradient(135deg,#6456D4 0%,#5046C0 100%);box-shadow:0 0 0 1px rgba(100,86,212,.4),0 4px 20px rgba(91,77,199,.4);transition:all .2s ease;margin-top:.5rem;position:relative;overflow:hidden}
+.demo-submit::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.1) 0%,transparent 60%);border-radius:inherit}
+.demo-submit:hover{background:linear-gradient(135deg,#7063DC 0%,#5B50CC 100%);box-shadow:0 0 0 1px rgba(112,99,220,.5),0 6px 28px rgba(91,77,199,.5);transform:translateY(-1px)}
+.demo-submit:active{transform:translateY(0)}
+@media(max-width:640px){
+  .demo-card{padding:1.75rem 1.25rem}
+  .demo-card h2{font-size:1.35rem}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="submitting-overlay" id="submitting"><div class="spinner"></div><div class="spinner-text" id="spinnerText"></div></div>
+<script>
+const GOOGLE_SCRIPT_URL='https://script.google.com/macros/s/AKfycbwF25r6EA9L7Xgd3PCf5lDTtDHFsSkA3GrkCRCifu5En5ufTzOFwKjFRPsL51iqYjgI/exec';
+var S1_ITEMS=[
+    {id:'IMPULSIVE6',factor:'LIF',facet:'Impulsive',text:'…do you tend to act fast without thinking things through too much?',displayNum:1,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'LIE6',factor:'INT',facet:'Deceitful/Manipulative',text:'…would you describe yourself as a con artist or hustler?',displayNum:2,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'EMPATHY7',factor:'AFF',facet:'Lacks Empathy',text:'…is it difficult for you to form emotional bonds with other people?',displayNum:3,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'LACKSGOALS4',factor:'LIF',facet:'Parasitic/Lacks Goals',text:'…do you lack commitment to any long-term life plan?',displayNum:4,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'GLIB1',factor:'INT',facet:'Glib/Superficial Charm',text:'…are you superficially charming?',displayNum:5,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'REMORSE3',factor:'AFF',facet:'Lacks Remorse',text:'…are you unbothered if your actions hurt someone else?',displayNum:6,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'ADULT6',factor:'ANT',facet:'Adult Antisocial Behavior',text:'…have you used hard drugs? (ie., cocaine, heroin, etc.)',displayNum:7,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'GRANDIOSE4',factor:'INT',facet:'Grandiose Sense of Self Worth',text:'…can you outperform experts in their own fields?',displayNum:8,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'IRRESPONSIBLE3',factor:'LIF',facet:'Irresponsible',text:'…do you disregard promises you’ve made?',displayNum:9,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'EMPATHY3',factor:'AFF',facet:'Lacks Empathy',text:'…do you feel unaffected by a friend’s emotional pain?',displayNum:10,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'RESPONSIBILITY4',factor:'AFF',facet:'Doesn’t accept responsibility',text:'…do you feel it’s best if you are not held accountable for your wrongdoings?',displayNum:11,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'IMPULSIVE5',factor:'LIF',facet:'Impulsive',text:'…do you have a need to live life “in the fast lane”?',displayNum:12,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'LIE5',factor:'INT',facet:'Deceitful/Manipulative',text:'…do you use lies to get what you want?',displayNum:13,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'ADOLESCENT1',factor:'ANT',facet:'Adolescent Antisocial Behavior',text:'…before age 18, did you skip school without permission?',displayNum:14,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'LACKSGOALS5',factor:'LIF',facet:'Parasitic/Lacks Goals',text:'…do you have a tendency to freeload off others?',displayNum:15,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'REMORSE5',factor:'AFF',facet:'Lacks Remorse',text:'…could you ignore someone in distress without feeling bad later?',displayNum:16,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'POOR5',factor:'ANT',facet:'Poor Behavioral Controls',text:'…do you have a pattern of “flying off the handle” in a rage at minor things?',displayNum:17,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'GLIB3',factor:'INT',facet:'Glib/Superficial Charm',text:'…do you have an unusual ability to get away with things others can’t?',displayNum:18,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'REMORSE1',factor:'AFF',facet:'Lacks Remorse',text:'…do you lack remorse?',displayNum:19,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'IRRESPONSIBLE2',factor:'LIF',facet:'Irresponsible',text:'…do you disregard tasks that you’re expected to take care of?',displayNum:20,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'GRANDIOSE5',factor:'INT',facet:'Grandiose Sense of Self Worth',text:'…are you a cocky, self-assured person?',displayNum:21,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'ADULT2',factor:'ANT',facet:'Adult Antisocial Behavior',text:'…as an adult, have you repeatedly violated formal rules?',displayNum:22,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'IMPULSIVE4',factor:'LIF',facet:'Impulsive',text:'…do you find ordinary life (work, school, relationships) tedious or boring?',displayNum:23,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'EMPATHY2',factor:'AFF',facet:'Lacks Empathy',text:'…do you have a disdain or contempt for other people’s emotions?',displayNum:24,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'LIE1',factor:'INT',facet:'Deceitful/Manipulative',text:'…can you adopt a false persona to con others?',displayNum:25,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'IRRESPONSIBLE4',factor:'LIF',facet:'Irresponsible',text:'…do you behave irresponsibly?',displayNum:26,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'REMORSE4',factor:'AFF',facet:'Lacks Remorse',text:'…are you someone who doesn’t feel sorry when they say they are?',displayNum:26,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'ADOLESCENT6',factor:'ANT',facet:'Adolescent Antisocial Behavior',text:'…before age 18, did you binge drink or do drugs?',displayNum:27,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'GRANDIOSE6',factor:'INT',facet:'Grandiose Sense of Self Worth',text:'…are you the most competent person in any room?',displayNum:28,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'LACKSGOALS2',factor:'LIF',facet:'Parasitic/Lacks Goals',text:'…do you lack motivation to pay back money you borrow from people?',displayNum:29,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'EMPATHY6',factor:'AFF',facet:'Lacks Empathy',text:'…do other people’s emotions feel foreign to you?',displayNum:30,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'ADULT4',factor:'ANT',facet:'Adult Antisocial Behavior',text:'…as an adult, have you broken into a building or vehicle?',displayNum:31,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'VALID1',factor:'VAL',facet:'Overclaiming',text:'…are you familiar with the “mirror trap” strategy for making any accusation backfire on the accuser?',displayNum:32,isValidity:true,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'LIE4',factor:'INT',facet:'Deceitful/Manipulative',text:'…do you lie with ease, without internal friction or anxiety?',displayNum:32,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'IMPULSIVE2',factor:'LIF',facet:'Impulsive',text:'…do you do wild things on the spur of the moment, out of a desire for excitement?',displayNum:33,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'RESPONSIBILITY3',factor:'AFF',facet:'Doesn’t accept responsibility',text:'…are you happy to let someone else take the blame for your actions?',displayNum:34,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'GLIB5',factor:'INT',facet:'Glib/Superficial Charm',text:'…can you get people to like you and trust you when they shouldn’t?',displayNum:35,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'ADOLESCENT3',factor:'ANT',facet:'Adolescent Antisocial Behavior',text:'…before age 18, did you steal from family, school, or stores?',displayNum:36,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'EMPATHY1',factor:'AFF',facet:'Lacks Empathy',text:'…do you lack empathy?',displayNum:37,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'GRANDIOSE3',factor:'INT',facet:'Grandiose Sense of Self Worth',text:'…are you easily the best at what you do, bar none?',displayNum:38,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'LACKSGOALS3',factor:'LIF',facet:'Parasitic/Lacks Goals',text:'…do you live for today without worrying about where you’ll be in 5 years?',displayNum:39,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'ADULT5',factor:'ANT',facet:'Adult Antisocial Behavior',text:'…as an adult, have you gotten into physical fights?',displayNum:40,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'LIE2',factor:'INT',facet:'Deceitful/Manipulative',text:'…are you a manipulator at heart?',displayNum:41,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'REMORSE2',factor:'AFF',facet:'Lacks Remorse',text:'…would you feel unaffected after accidentally injuring someone?',displayNum:42,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'ADOLESCENT4',factor:'ANT',facet:'Adolescent Antisocial Behavior',text:'…before age 18, did you vandalize or graffiti property?',displayNum:43,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'GRANDIOSE1',factor:'INT',facet:'Grandiose Sense of Self Worth',text:'…do you have a grandiose self-worth?',displayNum:44,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'LACKSGOALS6',factor:'LIF',facet:'Parasitic/Lacks Goals',text:'…would you like a job where others do all the work while you reap all the benefits?',displayNum:45,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'RESPONSIBILITY2',factor:'AFF',facet:'Doesn’t accept responsibility',text:'…do you deny wrongdoing when caught out?',displayNum:46,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'POOR2',factor:'ANT',facet:'Poor Behavioral Controls',text:'…do you have a pattern of physically lashing out at objects when angry? (e.g., punching a wall, throwing something)',displayNum:47,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'IMPULSIVE1',factor:'LIF',facet:'Impulsive',text:'…do you change plans based on what feels good in the moment?',displayNum:48,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'VALID2',factor:'VAL',facet:'Overclaiming',text:'…do you know what antigrident means, without looking it up?',displayNum:49,isValidity:true,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'GLIB4',factor:'INT',facet:'Glib/Superficial Charm',text:'…are you able to talk your way past almost any person?',displayNum:49,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'EMPATHY5',factor:'AFF',facet:'Lacks Empathy',text:'…are you a cold and unemotional person?',displayNum:50,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'ADOLESCENT5',factor:'ANT',facet:'Adolescent Antisocial Behavior',text:'…before age 18, did you run away from home, stay out overnight without permission, or repeatedly break curfew?',displayNum:51,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'IRRESPONSIBLE1',factor:'LIF',facet:'Irresponsible',text:'…do you disregard your obligations to others?',displayNum:52,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'LIE3',factor:'INT',facet:'Deceitful/Manipulative',text:'…do you mislead people into thinking you’re perfectly innocent?',displayNum:53,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'POOR4',factor:'ANT',facet:'Poor Behavioral Controls',text:'…have you hit, slapped, or otherwise attacked someone else in a moment of rage?',displayNum:54,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'RESPONSIBILITY1',factor:'AFF',facet:'Doesn’t accept responsibility',text:'…is it true that you don’t feel the need to accept responsibility for your actions?',displayNum:55,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'IMPULSIVE3',factor:'LIF',facet:'Impulsive',text:'…do you find it hard to stick with activities unless they’re stimulating or exciting?',displayNum:56,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'ADULT3',factor:'ANT',facet:'Adult Antisocial Behavior',text:'…as an adult, have you shoplifted?',displayNum:57,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'EMPATHY4',factor:'AFF',facet:'Lacks Empathy',text:'…does other people’s welfare fail to register for you emotionally?',displayNum:58,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'VALID3',factor:'VAL',facet:'Inattentive responding',text:'…do you think it should be against the law to urinate in private?',displayNum:59,isValidity:true,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'GLIB2',factor:'INT',facet:'Glib/Superficial Charm',text:'…can you turn your charm on and off like a tap?',displayNum:59,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'POOR1',factor:'ANT',facet:'Poor Behavioral Controls',text:'…have you destroyed property in a moment of rage?',displayNum:60,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'LACKSGOALS1',factor:'LIF',facet:'Parasitic/Lacks Goals',text:'…do you have a pattern of using friends, partners, or family for their resources and benefits (money, housing, transport, social connections, etc.) without putting in much effort to give back or contribute?',displayNum:61,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'ADOLESCENT2',factor:'ANT',facet:'Adolescent Antisocial Behavior',text:'…before age 18, did you get into physical fights?',displayNum:62,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'GRANDIOSE2',factor:'INT',facet:'Grandiose Sense of Self Worth',text:'…are you the most talented person in any room?',displayNum:63,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'RESPONSIBILITY5',factor:'AFF',facet:'Doesn’t accept responsibility',text:'…do you feel no obligation to face the consequences when you get caught doing wrong?',displayNum:64,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'IRRESPONSIBLE5',factor:'LIF',facet:'Irresponsible',text:'…do you tend to be unreliable?',displayNum:65,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'POOR3',factor:'ANT',facet:'Poor Behavioral Controls',text:'…have you screamed at or verbally abused someone in a moment of rage?',displayNum:66,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'GLIB6',factor:'INT',facet:'Glib/Superficial Charm',text:'…are you someone who could “sell ice to an eskimo”?',displayNum:67,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'LACKSGOALS7',factor:'LIF',facet:'Parasitic/Lacks Goals',text:'…do you look for opportunities to take advantage of that will make you rich or famous quickly? (rather than committing to building a stable normal career over many years)',displayNum:68,labels:['To no extent','To a slight extent','To a moderate extent','To a considerable extent','To a complete extent']},
+    {id:'ADULT1',factor:'ANT',facet:'Adult Antisocial Behavior',text:'…have you committed a range of different crimes? How many?<br><span style="font-size:.85em;font-weight:400;font-style:italic">(eg theft, drug, fraud, hacking, tax evasion, weapons, perjury, assault, fake ID, trespass, dangerous driving, espionage etc)</span>',displayNum:69,nums:['0','1','2','3 or 4','5+'],labels:['No crimes','One kind of crime','Two kinds of crime','Three or Four kinds of crime','Five or more kinds of crime']}
+];
+
+var DIMS={
+  INT:{name:'Interpersonal',desc:'Reflects a tendency toward charm, grandiosity, and deceitful manipulation. High scorers tend to be socially charming, self-aggrandizing, and willing to lie or manipulate others to achieve their goals.',barClass:'dim-bar-fd'},
+  AFF:{name:'Affective',desc:'Reflects shallow emotional experience, low empathy, lack of remorse, and a failure to accept responsibility. High scorers tend to be emotionally cold, unmoved by the suffering of others, and reluctant to take ownership of their actions.',barClass:'dim-bar-cr'},
+  LIF:{name:'Lifestyle',desc:'Reflects impulsivity, a need for stimulation, parasitic dependence on others, and unreliability. High scorers tend to live for the moment, lack long-term goals, and rely on others rather than sustaining consistent effort themselves.',barClass:'dim-bar-iss'},
+  ANT:{name:'Antisocial',desc:'Reflects a history of rule-breaking, poor behavioral controls, and antisocial conduct across both adolescence and adulthood. High scorers report more frequent law-breaking, aggression, and disregard for social rules.',barClass:'dim-bar-as'}
+};
+var CORE_FACTORS=['INT','AFF','LIF','ANT'];
+
+// Page flow: 0=welcome, 1=explainer, 2..S1END=section1, S1END+1=likertExplainer, S1END+2..S2END=section2, S2END+1=results
+var ITEM_START=2;
+var S1_TOTAL=S1_ITEMS.length;
+var DEMOGRAPHICS_PAGE=ITEM_START+S1_TOTAL;
+var RESULTS_PAGE=DEMOGRAPHICS_PAGE+1;
+
+var state={currentPage:0,responses:{},startTime:null,s1EndTime:null,pageStartTimes:[],pageTimes:[],respondentId:'R'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),ipData:{},firstVisit:true,slideDir:'fwd',s1Submitted:false};
+
+var VPN_KEYWORDS=['vpn','nord','express','surfshark','cyberghost','private internet','mullvad','proton','pia ','windscribe','tunnelbear','ivpn','hide.me','hotspot shield','ipvanish','purevpn','torguard','astrill','vypr','zenmate','strongvpn','datacenter','hosting','cloud','server','hetzner','digitalocean','ovh','amazon','aws','linode','vultr','choopa','m247','datacamp','psychz','leaseweb','quadranet','cogent','zscaler'];
+var SUBMIT_SECRET='pps_8Kv3nQ7xW2mP';
+function generateToken(rid){var s=SUBMIT_SECRET+':'+rid;var h=0;for(var i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0}return 'tk_'+Math.abs(h).toString(36)}
+(function(){
+  fetch('https://ipapi.co/json/')
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(function(d){var org=(d.org||'').toLowerCase();state.ipData={ip:d.ip||'',country:d.country_name||'',region:d.region||'',city:d.city||'',isp:d.org||'',is_vpn:VPN_KEYWORDS.some(function(kw){return org.indexOf(kw)!==-1})}})
+    .catch(function(){
+      fetch('https://api.ipapi.is/').then(function(r){return r.json()}).then(function(d){state.ipData={ip:d.ip||'',country:(d.location&&d.location.country)||'',region:(d.location&&d.location.state)||'',city:(d.location&&d.location.city)||'',isp:(d.company&&d.company.name)||'',is_vpn:d.is_vpn||d.is_proxy||d.is_datacenter||d.is_tor||false}}).catch(function(){state.ipData={ip:'unavailable',is_vpn:false}});
+    });
+})();
+
+function render(){
+  var app=document.getElementById('app'),p=state.currentPage,html='';
+  document.body.classList.remove('on-results');
+  if(p===0)html=renderWelcome();
+  else if(p===1)html=renderExplainer();
+  else if(p>=ITEM_START&&p<DEMOGRAPHICS_PAGE)html=renderItemPage(p-ITEM_START,S1_ITEMS,false);
+  else if(p===DEMOGRAPHICS_PAGE)html=renderDemographics();
+  else if(p===RESULTS_PAGE){document.body.classList.add('on-results');html=renderResults()}
+  app.innerHTML=html;attachListeners();
+  if(p===RESULTS_PAGE)setTimeout(animateResults,100);
+}
+
+function renderWelcome(){
+  return '<div class="hero"><div class="hero-eyebrow">Personality Assessment</div><div class="hero-rule"></div><h1>Prototypical Personality Scale</h1><div class="hero-divider"></div><div class="hero-card"><p class="hero-sub">Measures <span style="color:rgba(220,215,245,.95);font-weight:400">four personality dimensions</span> that other tests often overlook.</p><p class="hero-sub" style="margin-top:0.5rem;font-size:.93rem">Answer based on how you have been most of the time, in most situations, over the past 5 years.</p><p class="hero-sub" style="margin-top:0.2rem;font-size:.93rem">Be honest, take your time, and have fun.</p></div><div class="hero-meta"><div class="hero-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>69 questions</div><div class="hero-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>~6 minutes</div><div class="hero-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Free results</div></div><button class="btn-hero" id="btnStart">Begin Assessment</button></div>';
+}
+
+function renderExplainer(){
+  return '<div class="explainer"><div class="explainer-card"><h2>How the scale works</h2><p class="explainer-sub">The scale works like a thermometer \u2014 it is designed to measure the <strong><em>intensity</em></strong> of specific traits. There is no neutral option \u2014 a middle answer means the trait applies moderately.</p><div class="explainer-demo"><div class="explainer-label">\u201cTo what extent do you\u2026?\u201d</div><div class="tri-container"><div class="tri-numbers"><div class="tri-num">0</div><div class="tri-num">1</div><div class="tri-num">2</div><div class="tri-num">3</div><div class="tri-num">4</div></div><div class="tri-shape"><div class="tri-shape-inner"></div></div><div class="tri-labels"><span class="tri-label-l">Not at all</span><span class="tri-label-m">Moderately</span><span class="tri-label-r">Completely</span></div></div></div><button class="btn-hero" id="btnGotIt">Got it, let\u2019s go</button></div><button class="btn-explainer-back" id="btnExplainerBack">← Back</button></div></div>';
+}
+
+function renderItemPage(idx,items,isLikert){
+  var item=items[idx];
+  var selected=state.responses[item.id];
+  // Progress: section 1 uses displayNum/69 (validity items share displayNum with next real item).
+  // Section 2 uses standard idx-based percentage.
+  var progress, progressLabel;
+  if(isLikert){
+    progress=Math.round(((idx+1)/items.length)*100);
+    progressLabel=progress+'% completed';
+  } else {
+    var dn=item.displayNum||(idx+1);
+    progress=Math.round((dn/69)*100);
+    progressLabel='Item '+dn+' of 69';
+  }
+  var isFirst=idx===0&&!isLikert&&state.firstVisit;
+  if(isFirst)state.firstVisit=false;
+  var isLast=isLikert?(idx>=items.length-1):false;
+  var isS1Last=!isLikert&&idx>=items.length-1;
+
+  var isSpecial=!isLikert&&item.text.indexOf('Suppose ')===0;
+  var questionHtml;
+  if(isSpecial){
+    var parts=item.text.split('To what extent ');
+    questionHtml='<div class="item-question-special">'+parts[0]+'</div><div class="item-question-special-main">To what extent '+parts[1]+'</div>';
+  } else if(isLikert){
+    questionHtml='<div class="item-question">'+item.text+'</div>';
+  } else {
+    questionHtml='<div class="item-question">'+item.text+'</div>';
+  }
+
+  var labels=item.labels;
+  var scaleHtml='';
+  labels.forEach(function(label,v){
+    var sel=selected===v?' selected':'';
+    if(isLikert){
+      scaleHtml+='<div class="scale-btn'+sel+'" data-item="'+item.id+'" data-value="'+v+'"><div class="scale-lbl">'+label+'</div></div>';
+    } else {
+      var numLabel=(item.nums&&item.nums[v])||v;
+      scaleHtml+='<div class="scale-btn'+sel+'" data-item="'+item.id+'" data-value="'+v+'"><div class="scale-num">'+numLabel+'</div><div class="scale-lbl">'+label+'</div></div>';
+    }
+  });
+
+  var headerClass=isSpecial?' hidden':'';
+  if(isFirst)headerClass+=' first-load';
+  var questionSlideClass=isFirst?'first-load':(state.slideDir==='bwd'?'slide-bwd':'slide-fwd');
+
+  var headerText=isLikert?'':'To what extent\u2026';
+  var wrapClass=isLikert?' likert':'';
+
+  var html='<div class="survey-shell">';
+  html+='<div class="progress-container"><div class="progress-top"><span class="progress-title">Prototypical Personality Scale</span><span class="progress-pct">'+progressLabel+'</span></div><div class="progress-track"><div class="progress-fill" style="width:'+progress+'%"></div></div></div>';
+  html+='<div class="slide-area">';
+  html+='<div class="content-anchor">';
+  html+='<div class="text-section">';
+  if(!isLikert)html+='<div class="extent-header'+headerClass+'">'+headerText+'</div>';
+  html+='<div class="question-slide '+questionSlideClass+'">'+questionHtml+'</div>';
+  html+='<div class="error-msg" id="itemError"></div>';
+  html+='</div>';
+  html+='<div class="scale-section"><div class="scale-wrap'+wrapClass+'">'+scaleHtml+'</div></div>';
+  html+='</div>';
+  html+='</div>';
+  html+='<div class="nav-row">';
+  html+='<button class="btn-nav btn-back" id="btnBack">Back</button>';
+  html+='<button class="btn-nav btn-next" id="btnNext">'+((isLast||isS1Last)?'Submit':'Continue')+'</button>';
+  html+='</div></div>';
+  return html;
+}
+
+function calcScores(){
+  var scores={},counts={};
+  CORE_FACTORS.forEach(function(f){scores[f]=0;counts[f]=0});
+  S1_ITEMS.forEach(function(item){
+    if(CORE_FACTORS.indexOf(item.factor)===-1)return;
+    var raw=state.responses[item.id];if(raw===undefined)return;
+    scores[item.factor]+=raw;counts[item.factor]++;
+  });
+  var pcts={};
+  CORE_FACTORS.forEach(function(f){pcts[f]=counts[f]>0?Math.round((scores[f]/(counts[f]*4))*100):0});
+  return pcts;
+}
+
+function renderDemographics(){
+  var countries=['Afghanistan','Albania','Algeria','Andorra','Angola','Antigua and Barbuda','Argentina','Armenia','Australia','Austria','Azerbaijan','Bahamas','Bahrain','Bangladesh','Barbados','Belarus','Belgium','Belize','Benin','Bhutan','Bolivia','Bosnia and Herzegovina','Botswana','Brazil','Brunei','Bulgaria','Burkina Faso','Burundi','Cabo Verde','Cambodia','Cameroon','Canada','Central African Republic','Chad','Chile','China','Colombia','Comoros','Congo (DRC)','Congo (Republic)','Costa Rica','Croatia','Cuba','Cyprus','Czech Republic','Denmark','Djibouti','Dominica','Dominican Republic','Ecuador','Egypt','El Salvador','Equatorial Guinea','Eritrea','Estonia','Eswatini','Ethiopia','Fiji','Finland','France','Gabon','Gambia','Georgia','Germany','Ghana','Greece','Grenada','Guatemala','Guinea','Guinea-Bissau','Guyana','Haiti','Honduras','Hungary','Iceland','India','Indonesia','Iran','Iraq','Ireland','Israel','Italy','Ivory Coast','Jamaica','Japan','Jordan','Kazakhstan','Kenya','Kiribati','Kosovo','Kuwait','Kyrgyzstan','Laos','Latvia','Lebanon','Lesotho','Liberia','Libya','Liechtenstein','Lithuania','Luxembourg','Madagascar','Malawi','Malaysia','Maldives','Mali','Malta','Marshall Islands','Mauritania','Mauritius','Mexico','Micronesia','Moldova','Monaco','Mongolia','Montenegro','Morocco','Mozambique','Myanmar','Namibia','Nauru','Nepal','Netherlands','New Zealand','Nicaragua','Niger','Nigeria','North Korea','North Macedonia','Norway','Oman','Pakistan','Palau','Palestine','Panama','Papua New Guinea','Paraguay','Peru','Philippines','Poland','Portugal','Qatar','Romania','Russia','Rwanda','Saint Kitts and Nevis','Saint Lucia','Saint Vincent and the Grenadines','Samoa','San Marino','Sao Tome and Principe','Saudi Arabia','Senegal','Serbia','Seychelles','Sierra Leone','Singapore','Slovakia','Slovenia','Solomon Islands','Somalia','South Africa','South Korea','South Sudan','Spain','Sri Lanka','Sudan','Suriname','Sweden','Switzerland','Syria','Taiwan','Tajikistan','Tanzania','Thailand','Timor-Leste','Togo','Tonga','Trinidad and Tobago','Tunisia','Turkey','Turkmenistan','Tuvalu','Uganda','Ukraine','United Arab Emirates','United Kingdom','United States','Uruguay','Uzbekistan','Vanuatu','Vatican City','Venezuela','Vietnam','Yemen','Zambia','Zimbabwe'];
+  var opts='<option value="">Select your country\u2026</option>';
+  countries.forEach(function(c){opts+='<option value="'+c+'">'+c+'</option>'});
+  var html='<div class="demo-screen"><div class="demo-card">';
+  html+='<h2>Almost done!</h2>';
+  html+='<p class="demo-sub">Just a couple of quick details before your results.</p>';
+  html+='<div class="demo-error" id="demoError"></div>';
+  html+='<div class="demo-field"><label>Age</label><input type="number" id="demoAge" min="13" max="120" placeholder="Enter your age"></div>';
+  html+='<div class="demo-field"><label>Gender</label><select id="demoGender"><option value="">Select your gender…</option><option value="Male">Male</option><option value="Female">Female</option><option value="Non-binary">Non-binary</option><option value="Other">Other</option><option value="Prefer not to say">Prefer not to say</option></select></div>';
+  html+='<div class="demo-field"><label>Country</label><select id="demoCountry">'+opts+'</select></div>';
+  html+='<div class="demo-checkbox-field"><input type="checkbox" id="demoAccurate"><label for="demoAccurate">Tick this box if your answers were accurate</label></div>';
+  html+='<div class="demo-checkbox-field"><input type="checkbox" id="demoConsent"><label for="demoConsent">Tick this box if you consent to your answers being used to validate this instrument</label></div>';
+  html+='<button class="demo-submit" id="btnDemoSubmit">See my results</button>';
+  html+='</div></div>';
+  return html;
+}
+
+function renderResults(){
+  var pcts=calcScores();
+  var html='<div class="results"><h1>Your Results</h1><p class="results-sub">Here\u2019s how you scored across four dimensions of personality.</p>';
+  CORE_FACTORS.forEach(function(key){var dim=DIMS[key];html+='<div class="dim-card"><div class="dim-header"><span class="dim-name">'+dim.name+'</span><span class="dim-pct">'+pcts[key]+'%</span></div><div class="dim-desc">'+dim.desc+'</div><div class="dim-bar-track"><div class="dim-bar-fill '+dim.barClass+'" id="bar-'+key+'" style="width:0%"></div></div></div>'});
+  html+='</div>';
+  return html;
+}
+
+function animateResults(){
+  var pcts=calcScores();
+  CORE_FACTORS.forEach(function(key){var bar=document.getElementById('bar-'+key);if(bar)bar.style.width=pcts[key]+'%'});
+}
+
+function attachListeners(){
+  var bs=document.getElementById('btnStart');
+  if(bs)bs.addEventListener('click',function(){state.currentPage=1;render()});
+  var bg=document.getElementById('btnGotIt');
+  if(bg)bg.addEventListener('click',function(){state.slideDir='fwd';if(!state.startTime)state.startTime=Date.now();state.pageStartTimes[ITEM_START]=Date.now();state.currentPage=ITEM_START;render()});
+  var beb=document.getElementById('btnExplainerBack');
+  if(beb)beb.addEventListener('click',function(){state.slideDir='bwd';state.currentPage=0;render()});
+  var bds=document.getElementById('btnDemoSubmit');
+  if(bds)bds.addEventListener('click',function(){submitFinal()});
+  var demoAge=document.getElementById('demoAge');
+  var demoCountry=document.getElementById('demoCountry');
+  if(demoAge)demoAge.addEventListener('input',function(){var e=document.getElementById('demoError');if(e)e.classList.remove('visible')});
+  if(demoCountry)demoCountry.addEventListener('change',function(){var e=document.getElementById('demoError');if(e)e.classList.remove('visible')});
+  var dg=document.getElementById('demoGender');if(dg)dg.addEventListener('change',function(){var e=document.getElementById('demoError');if(e)e.classList.remove('visible')});
+  var bb=document.getElementById('btnBack');
+  if(bb)bb.addEventListener('click',function(){
+    recordPageTime();state.slideDir='bwd';
+    if(state.currentPage===ITEM_START){state.currentPage=1;render();return}
+    if(state.currentPage===DEMOGRAPHICS_PAGE){state.currentPage=DEMOGRAPHICS_PAGE-1;state.pageStartTimes[state.currentPage]=Date.now();render();return}
+    state.currentPage--;state.pageStartTimes[state.currentPage]=Date.now();render();
+  });
+  var bn=document.getElementById('btnNext');
+  if(bn)bn.addEventListener('click',function(){
+    var p=state.currentPage;
+    // Section 1 items (the only test section)
+    if(p>=ITEM_START&&p<DEMOGRAPHICS_PAGE){
+      if(!validateItem(p-ITEM_START,S1_ITEMS))return;
+      if(p===DEMOGRAPHICS_PAGE-1){recordPageTime();submitSection1();return}
+    }
+    recordPageTime();state.slideDir='fwd';state.currentPage++;state.pageStartTimes[state.currentPage]=Date.now();render();
+  });
+  document.querySelectorAll('.scale-btn').forEach(function(opt){
+    opt.addEventListener('click',function(){
+      var itemId=opt.dataset.item,value=parseInt(opt.dataset.value);
+      if(state.responses[itemId]===value){delete state.responses[itemId];opt.classList.remove('selected');return}
+      state.responses[itemId]=value;
+      document.querySelectorAll('.scale-btn[data-item="'+itemId+'"]').forEach(function(o){o.classList.remove('selected')});
+      opt.classList.add('selected');
+      var err=document.getElementById('itemError');if(err)err.classList.remove('visible');
+    });
+  });
+}
+
+function recordPageTime(){var st=state.pageStartTimes[state.currentPage];if(st)state.pageTimes[state.currentPage]=Math.round((Date.now()-st)/100)/10;state.pageStartTimes[state.currentPage]=Date.now()}
+
+function validateItem(idx,items){
+  var item=items[idx];
+  if(state.responses[item.id]===undefined){
+    var err=document.getElementById('itemError');
+    if(err){err.textContent='Please answer before continuing.';err.classList.add('visible')}
+    return false;
+  }
+  return true;
+}
+
+function buildPayload(items,section){
+  var totalTime=Math.round((Date.now()-state.startTime)/100)/10;
+  var itemTimes={};
+  var startPage=ITEM_START;
+  items.forEach(function(item,i){itemTimes[item.id]=state.pageTimes[startPage+i]||0});
+  var responses={};
+  items.forEach(function(item){if(state.responses[item.id]!==undefined)responses[item.id]=state.responses[item.id]});
+  return {respondent_id:state.respondentId,section:section,total_time_seconds:totalTime,ip_address:state.ipData.ip||'',ip_country:state.ipData.country||'',ip_city:state.ipData.city||'',isp:state.ipData.isp||'',is_vpn_or_proxy:state.ipData.is_vpn?'YES':'NO',responses:responses,item_times:itemTimes};
+}
+
+function submitToSheet(payload,callback){
+  if(!GOOGLE_SCRIPT_URL||GOOGLE_SCRIPT_URL==='YOUR_GOOGLE_SCRIPT_URL_HERE'){callback();return}
+  try{
+    var iframe=document.createElement('iframe');iframe.name='sf_'+Date.now();iframe.style.display='none';document.body.appendChild(iframe);
+    var form=document.createElement('form');form.method='POST';form.action=GOOGLE_SCRIPT_URL;form.target=iframe.name;form.style.display='none';
+    var input=document.createElement('input');input.type='hidden';input.name='payload';input.value=JSON.stringify(payload);
+    form.appendChild(input);document.body.appendChild(form);form.submit();
+    setTimeout(function(){try{document.body.removeChild(form);document.body.removeChild(iframe)}catch(e){}callback()},2000);
+  }catch(err){callback()}
+}
+
+// Order in which response columns appear in the Google Sheet.
+// Validity items (VAL prefix) are appended at the end.
+var FACET_ORDER=['GLIB','GRANDIOSE','LIE','EMPATHY','REMORSE','RESPONSIBILITY','IMPULSIVE','IRRESPONSIBLE','LACKSGOALS','POOR','ADOLESCENT','ADULT','VALID'];
+function _idPrefix(id){var m=id.match(/^[A-Z]+/);return m?m[0]:id}
+function _idNum(id){var m=id.match(/(\d+)$/);return m?parseInt(m[1],10):0}
+function buildOrderedPayload(section,demos){
+  // total_time_seconds = first item shown -> last item answered. Excludes demographics.
+  var totalTime=(state.s1EndTime&&state.startTime)?Math.round((state.s1EndTime-state.startTime)/100)/10:0;
+  var p={};
+  p.timestamp=new Date().toISOString();
+  p.respondent_id=state.respondentId;
+  p.section=section;
+  p.total_time_seconds=totalTime;
+  p.ip_address=state.ipData.ip||'';
+  p.ip_country=state.ipData.country||'';
+  p.ip_city=state.ipData.city||'';
+  p.isp=state.ipData.isp||'';
+  p.is_vpn_or_proxy=state.ipData.is_vpn?'YES':'NO';
+  p.demo_age=demos&&demos.age!==undefined?demos.age:'';
+  p.demo_gender=demos?demos.gender||'':'';
+  p.demo_country=demos?demos.country||'':'';
+  p.demo_accurate=demos?demos.accurate||'':'';
+  p.demo_consent=demos?demos.consent||'':'';
+  // Response columns: grouped by facet (GLIB, GRANDIOSE, ...), numeric within each
+  for(var fi=0;fi<FACET_ORDER.length;fi++){
+    var prefix=FACET_ORDER[fi];
+    var group=S1_ITEMS.filter(function(it){return _idPrefix(it.id)===prefix});
+    group.sort(function(a,b){return _idNum(a.id)-_idNum(b.id)});
+    group.forEach(function(it){p[it.id]=state.responses[it.id]!==undefined?state.responses[it.id]:''});
+  }
+  // Time columns: in TEST ORDER (not facet-grouped), prefixed with 'Time'
+  S1_ITEMS.forEach(function(item,i){p['Time'+item.id]=state.pageTimes[ITEM_START+i]||0});
+  p.auth_token=generateToken(state.respondentId);
+  return p;
+}
+function submitSection1(){
+  // Capture end-of-test time so total_time_seconds reflects time-on-test only.
+  if(!state.s1EndTime)state.s1EndTime=Date.now();
+  state.slideDir='fwd';
+  state.currentPage=DEMOGRAPHICS_PAGE;
+  state.pageStartTimes[DEMOGRAPHICS_PAGE]=Date.now();
+  render();
+}
+
+function submitFinal(){
+  var ageEl=document.getElementById('demoAge');
+  var genderEl=document.getElementById('demoGender');
+  var countryEl=document.getElementById('demoCountry');
+  var accurateEl=document.getElementById('demoAccurate');
+  var consentEl=document.getElementById('demoConsent');
+  var age=ageEl?ageEl.value.trim():'';
+  var gender=genderEl?genderEl.value:'';
+  var country=countryEl?countryEl.value:'';
+  // Optional checkboxes - send YES/NO based on checked state (always a value, never blank)
+  var accurate=(accurateEl&&accurateEl.checked)?'YES':'NO';
+  var consent=(consentEl&&consentEl.checked)?'YES':'NO';
+  var errEl=document.getElementById('demoError');
+  if(!age||isNaN(parseInt(age))||parseInt(age)<13||parseInt(age)>120){
+    if(errEl){errEl.textContent='Please enter a valid age (13\u2013120).';errEl.classList.add('visible')}return;
+  }
+  if(!gender){
+    if(errEl){errEl.textContent='Please select your gender.';errEl.classList.add('visible')}return;
+  }
+  if(!country){
+    if(errEl){errEl.textContent='Please select your country.';errEl.classList.add('visible')}return;
+  }
+  if(errEl)errEl.classList.remove('visible');
+  var overlay=document.getElementById('submitting');
+  document.getElementById('spinnerText').textContent='Calculating scores\u2026';
+  overlay.classList.add('visible');
+  var payload=buildOrderedPayload('complete',{age:parseInt(age),gender:gender,country:country,accurate:accurate,consent:consent});
+  submitToSheet(payload,function(){
+    overlay.classList.remove('visible');
+    state.currentPage=RESULTS_PAGE;
+    render();
+  });
+}
+
+
+
+// Enter advances to the next page. Skip textareas; let already-focused buttons handle Enter natively.
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'||e.shiftKey||e.ctrlKey||e.metaKey||e.altKey)return;
+  var tag=(e.target&&e.target.tagName)||'';
+  if(tag==='TEXTAREA')return;
+  if(tag==='BUTTON')return;
+  var primaryIds=['btnStart','btnGotIt','btnNext','btnDemoSubmit'];
+  for(var i=0;i<primaryIds.length;i++){
+    var btn=document.getElementById(primaryIds[i]);
+    if(btn){e.preventDefault();btn.click();return}
+  }
+});
+
+render();
+</script>
+</body>
+</html>
